@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  wg-easy:
+    image: weejewel/wg-easy
+    container_name: wg-easy
+    restart: always
+    environment:
+      - WG_HOST=YOUR_SERVER_IP
+      - PASSWORD=admin123
+      - WG_PORT=51820
+    volumes:
+      - ./wireguard:/etc/wireguard
+    ports:
+      - "51820:51820/udp"
+      - "51821:51821/tcp"
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
